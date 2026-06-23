@@ -18,6 +18,7 @@ const openclaw = require("./openclaw");
 const hermes = require("./hermes");
 const qoder = require("./qoder");
 const reasonix = require("./reasonix");
+const mimoCode = require("./mimo-code");
 
 const AGENTS = [
   claudeCode,
@@ -37,6 +38,7 @@ const AGENTS = [
   hermes,
   qoder,
   reasonix,
+  mimoCode,
 ];
 const AGENT_MAP = new Map(AGENTS.map((a) => [a.id, a]));
 
