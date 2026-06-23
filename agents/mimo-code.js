@@ -1,11 +1,12 @@
 // Mimo Code agent configuration
+// Mimo Code 内核基于 opencode，复用 opencode 的事件系统和能力配置
 
 module.exports = {
   id: "mimo-code",
   name: "Mimo Code",
   processNames: { win: ["mimo-code.exe"], mac: ["mimo-code"], linux: ["mimo-code"] },
-  eventSource: "hook",
-  // Event names — matches Mimo Code hook system
+  eventSource: "plugin-event",
+  // 复用 opencode 的事件映射
   eventMap: {
     SessionStart: "idle",
     SessionEnd: "sleeping",
@@ -15,16 +16,14 @@ module.exports = {
     PostToolUseFailure: "error",
     Stop: "attention",
     StopFailure: "error",
-    SubagentStart: "juggling",
-    SubagentStop: "working",
-    Notification: "notification",
+    PreCompact: "sweeping",
+    PostCompact: "attention",
   },
   capabilities: {
-    httpHook: true,
+    httpHook: false,
     permissionApproval: true,
-    notificationHook: true,
     sessionEnd: true,
-    subagent: true,
+    subagent: false,
   },
   pidField: "mimo_code_pid",
 };
