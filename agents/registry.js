@@ -11,10 +11,14 @@ const codebuddy = require("./codebuddy");
 const kiroCli = require("./kiro-cli");
 const kimiCli = require("./kimi-cli");
 const qwenCode = require("./qwen-code");
+const codewhale = require("./codewhale");
 const opencode = require("./opencode");
 const pi = require("./pi");
 const openclaw = require("./openclaw");
 const hermes = require("./hermes");
+const qoder = require("./qoder");
+const reasonix = require("./reasonix");
+const mimoCode = require("./mimo-code");
 
 const AGENTS = [
   claudeCode,
@@ -27,10 +31,14 @@ const AGENTS = [
   kiroCli,
   kimiCli,
   qwenCode,
+  codewhale,
   opencode,
   pi,
   openclaw,
   hermes,
+  qoder,
+  reasonix,
+  mimoCode,
 ];
 const AGENT_MAP = new Map(AGENTS.map((a) => [a.id, a]));
 
